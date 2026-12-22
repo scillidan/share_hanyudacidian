@@ -10,6 +10,17 @@ This is not a stable or officially release. Data from `汉语大词典源数据�
 2. Use them in GoldenDict (StarDict format), sdcv.
 3. See preview screenshot [here](asset/).
 
+### Local build
+
+Run `just setup`, then build from an upstream source or Tabfile with `just gen`. Output defaults to `dist/`; add `--format "stardict;sdcv"` for a smaller build. Run `just check` for the same lightweight gate used by Actions.
+
+```sh
+just gen _hanyudacidian-v1-formatted.txt --version v1 --name HanYuDaCiDian \
+  --prefix hanyudacidian-v1 --no-format --format "stardict;sdcv;yomichan;aard2"
+```
+
+Dictd remains disabled because it does not support CJK headword lookup.
+
 ### GoldenDict
 
 - GoldenDict → Edit → Dictionaries
@@ -23,19 +34,19 @@ Then you can search TC words used SC words. Here, you also can make an alt `word
 
 ```sh
 export STARDICT_DATA_DIR="<path_to_dictionaries>"
-sdcv --color --use-dict HanYuDaCiDian -n <word>
+sdcv -0 -1 --color --use-dict HanYuDaCiDian -n <word>
 ```
 
 ```sh
 # Search words with simplified and traditional forms both
 cargo install hanconv
-chmod +x ./sdcv-hanyu.sh
-./sdcv-hanyu.sh <word>
+chmod +x ./bin/sdcv-hanyu.sh
+./bin/sdcv-hanyu.sh <word>
 ```
 
 ```sh
 # Install
-ln -sfn $(pwd)/sdcv-hanyu.sh ~/.local/bin/hanyu
+ln -sfn $(pwd)/bin/sdcv-hanyu.sh ~/.local/bin/hanyu
 hanyu <word>
 # Uninstall
 rm ~/.local/bin/hanyu
