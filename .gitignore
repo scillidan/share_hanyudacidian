@@ -1,4 +1,5 @@
 *.txt
+!requirements.txt
 dist/
 .venv/
 __pycache__/
